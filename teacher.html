@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="topbar">
+  <h1>Teacher Dashboard</h1>
+  <nav><a href="index.html">Student View</a></nav>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h3>Class Summary (Local Only)</h3>
+    <button id="btn-summary">Load Summary</button>
+    <div id="summary"></div>
+  </section>
+</main>
+
+<script type="module">
+import { getAllAttempts } from './js/storage.js';
+
+document.getElementById('btn-summary').onclick = () => {
+  const attempts = getAllAttempts();
+  const byLesson = {};
+  attempts.forEach(a => {
+    byLesson[a.lessonId] ??= { count: 0, total: 0 };
+    byLesson[a.lessonId].count += 1;
+    byLesson[a.lessonId].total += Number(a.score||0);
+  });
+  const rows = Object.entries(byLesson).map(([id, v]) => {
+    const avg = v.count ? Math.round((v.total/v.count)*100)/100 : 0;
+    return `<tr><td>${id}</td><td>${v.count}</td><td>${avg}</td></tr>`;
+  }).join('');
+  document.getElementById('summary').innerHTML =
+    `<table><tr><th>Lesson ID</th><th>Attempts</th><th>Avg Score</th></tr>${rows}</table>`;
+};
+</script>
+
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+</script>
+</body>
+</html>

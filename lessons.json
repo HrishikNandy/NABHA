@@ -1,0 +1,27 @@
+[
+  {
+    "id": "lesson:digitalliteracy-1",
+    "title": "Introduction to Smartphones",
+    "subject": "Digital Literacy",
+    "grade": "General",
+    "lang": "pa",
+    "published": true,
+    "content": [
+      { "type": "text", "value": "Learn basic parts of a smartphone and safe usage." },
+      { "type": "quiz", "value": [
+        { "q": "What is Airplane Mode used for?", "options": ["Photography", "Disables networks", "Charging faster", "None"], "answer": 1 }
+      ] }
+    ]
+  },
+  {
+    "id": "lesson:math-angles-1",
+    "title": "Basics of Angles",
+    "subject": "Math",
+    "grade": "6",
+    "lang": "hi",
+    "published": true,
+    "content": [
+      { "type": "text", "value": "Acute, Right, Obtuse angles explained with diagrams." }
+    ]
+  }
+]

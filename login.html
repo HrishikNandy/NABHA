@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Login • Nabha Rural Learning</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<main class="container narrow">
+  <h2>Login</h2>
+  <form id="loginForm" class="card">
+    <label>Phone <input name="phone" required></label>
+    <label>Password <input name="password" type="password" required></label>
+    <button type="submit">Login</button>
+  </form>
+  <p>No account? <a id="quickRegister" href="#">Quick register (student)</a></p>
+  <p><a href="index.html">← Back</a></p>
+</main>
+
+<script type="module" src="js/auth.js"></script>
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+</script>
+</body>
+</html>
